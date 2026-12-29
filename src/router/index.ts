@@ -1,21 +1,51 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
+import ArticleView from '@/views/ArticleView.vue'
+import LayoutView from '@/views/LayoutView.vue'
+import LoginView from '@/views/LoginView.vue'
+import RegisterView from '@/views/RegisterView.vue'
+import HomeView from '@/views/tabbar/HomeView.vue'
+import CollectView from '@/views/tabbar/CollectView.vue'
+import LikeView from '@/views/tabbar/LikeView.vue'
+import UserView from '@/views/tabbar/UserView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
-      path: '/',
-      name: 'home',
-      component: HomeView,
+      path: '/login',
+      component: LoginView,
     },
     {
-      path: '/about',
-      name: 'about',
-      // route level code-splitting
-      // this generates a separate chunk (About.[hash].js) for this route
-      // which is lazy-loaded when the route is visited.
-      component: () => import('../views/AboutView.vue'),
+      path: '/register',
+      component: RegisterView,
+    },
+    {
+      path: '/article/:id',
+      component: ArticleView,
+    },
+    {
+      path: '/',
+      component: LayoutView,
+      redirect: '/home',
+      // 二级路由
+      children: [
+        {
+          path: 'home',
+          component: HomeView,
+        },
+        {
+          path: 'collect',
+          component: CollectView,
+        },
+        {
+          path: 'like',
+          component: LikeView,
+        },
+        {
+          path: 'user',
+          component: UserView,
+        },
+      ],
     },
   ],
 })

@@ -1,0 +1,70 @@
+<script lang="ts" setup>
+import { ref } from 'vue'
+
+const username = ref('')
+const password = ref('')
+
+const onSubmit = () => {
+  // 打印 username 和 password 的值
+  console.log('提交登录表单', username.value, password.value)
+}
+</script>
+
+<template>
+  <div class="login-view">
+    <!-- 导航栏 -->
+    <van-nav-bar title="面经登录" />
+    <!-- 登录表单 -->
+    <van-form @submit="onSubmit">
+      <!-- 输入框 -->
+      <van-field
+        label="用户名"
+        placeholder="请输入用户名"
+        v-model="username"
+        autocomplete="username"
+        :rules="[
+          { required: true, message: '请输入用户名' },
+          { pattern: /^\w{5,}$/, message: '用户名至少包含5个字符' },
+        ]"
+      />
+      <!-- 密码框 -->
+      <van-field
+        label="密码"
+        placeholder="请输入密码"
+        type="password"
+        v-model="password"
+        autocomplete="current-password"
+        :rules="[
+          { required: true, message: '请输入密码' },
+          { pattern: /^\w{6,}$/, message: '密码至少包含6个字符' },
+        ]"
+      />
+      <!-- 登录按钮 -->
+      <div class="form-button">
+        <!-- native-type="submit" 标记为提交表单按钮 -->
+        <van-button type="primary" block native-type="submit">登录</van-button>
+      </div>
+      <div class="tips">
+        <!-- 路由跳转组件 -->
+        <router-link class="tips-link" to="/register">注册账号</router-link>
+      </div>
+    </van-form>
+  </div>
+</template>
+
+<!-- lang="scss" 样式嵌套拥有更好的兼容性；scoped 隔离组件样式 -->
+<style lang="scss" scoped>
+.form-button {
+  margin: 16px;
+}
+
+.tips {
+  text-align: right;
+  padding-right: 16px;
+
+  .tips-link {
+    font-size: 12px;
+    color: #007aff;
+  }
+}
+</style>

@@ -1,7 +1,13 @@
+<script setup lang="ts"></script>
+
 <template>
-  <van-button type="default">默认按钮</van-button>
-  <van-button type="primary">主色按钮</van-button>
-  <van-button type="success">成功色按钮</van-button>
-  <van-button type="warning">警告色按钮</van-button>
-  <van-button type="danger">危险色按钮</van-button>
+  <!-- 路由视图 -->
+  <router-view />
 </template>
+
+<!-- style 注意这里不能用 scoped，表示样式全局生效 -->
+<style>
+:root:root {
+  --van-primary-color: #fa6d1d;
+}
+</style>
