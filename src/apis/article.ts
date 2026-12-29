@@ -76,6 +76,13 @@ export const updateCollectAPI = (id: string) => {
   return request.post('/h5/interview/opt', { id, optType: 2 })
 }
 
+// 上报浏览记录（optType 3）
+// 注意：该接口与点赞/收藏一样是「开关」语义，重复上报同一条会把记录删除，
+// 所以调用前需先确认这条帖子还没在历史里，见 ArticleView 的 recordHistory
+export const updateHistoryAPI = (id: string) => {
+  return request.post('/h5/interview/opt', { id, optType: 3 })
+}
+
 // 获取我的收藏列表
 export const getArticlesCollectAPI = (
   params: OptListParams,

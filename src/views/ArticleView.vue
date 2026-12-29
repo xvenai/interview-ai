@@ -1,7 +1,9 @@
 <script lang="ts" setup>
 import {
   getArticleDetailAPI,
+  getArticlesHistoryAPI,
   updateCollectAPI,
+  updateHistoryAPI,
   updateLikeAPI,
   type ArticleRowItem,
 } from '@/apis/article'
@@ -17,12 +19,26 @@ const id = route.params.id
 // 文章详情
 const article = ref<ArticleRowItem>()
 
+// 记录浏览历史
+// 后端 GET /h5/interview/show 不会自动写入浏览记录，需显式上报 optType=3；
+// 而 POST /h5/interview/opt 与点赞/收藏一样是「开关」语义，重复上报会把记录删除，
+// 所以先查一次历史列表去重，确认没记过再上报
+const recordHistory = async (articleId: string) => {
+  const res = await getArticlesHistoryAPI({ page: 1, pageSize: 100 })
+  const exists = res.data.rows.some((row) => row.id === articleId)
+  if (!exists) {
+    await updateHistoryAPI(articleId)
+  }
+}
+
 // 获取文章详情
 const getArticleDetail = async () => {
   try {
     const res = await getArticleDetailAPI(id as string)
     // 保存文章数据
     article.value = res.data
+    // 详情加载成功后再记录浏览，加载失败时不产生脏数据；上报失败静默处理
+    recordHistory(id as string).catch(() => {})
   } catch {
     // 加载失败的提示已由响应拦截器给出，这里兜底避免未捕获异常
   }
