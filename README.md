@@ -9,6 +9,8 @@
 | 学号 | 25137010231 |
 | 类型 | 移动端 H5（VW 适配，设计稿宽度 375px） |
 | 后端 | 课程演示接口 `https://interview-api-t.itheima.net/` |
+| **在线地址** | **https://xvenai.github.io/interview-ai/#/home** （手机 / 电脑浏览器直接打开即可） |
+| 代码仓库 | GitHub `xvenai/interview-ai`（main）· AtomGit `xvenai/interview-ai`（master） |
 
 ---
 
@@ -42,9 +44,10 @@
 src/
 ├─ apis/            # 接口层：user.ts / article.ts / common.ts
 ├─ components/      # 公共组件：ArticleItem
-├─ utils/           # request.ts（axios 实例 + 拦截器）、token 存取
-├─ views/           # 页面：Layout / Login / Register / Home / Article
-│  └─ user/         # 个人中心子路由：History / Collect / Like / User
+├─ utils/           # request.ts（axios 实例 + 拦截器）、storage.ts（token 存取）、url.ts（图片混合内容适配）
+├─ views/           # 一级路由：Layout / Login / Register / Article / History
+│  └─ tabbar/       # 底部导航四个页签：Home / Collect / Like / User
+├─ assets/          # base.css（主题色覆盖）、main.css、logo.svg
 ├─ router/          # 路由表 + 全局守卫
 ├─ App.vue
 └─ main.ts
@@ -73,14 +76,16 @@ npm run format     # Prettier
 
 | 方法 | 路径 | 说明 |
 | --- | --- | --- |
-| POST | `/login` | 登录，返回 `token` |
-| POST | `/register` | 注册 |
-| GET | `/profiles/user` | 当前用户信息 |
-| GET | `/profiles/article` | 文章列表（`page` / `per_page` / `channelId`） |
-| GET | `/profiles/article/{id}` | 文章详情 |
-| PUT | `/profiles/article/{id}/like` | 点赞 |
-| POST | `/opt/list` | 操作记录（`optType`：1 点赞 / 2 收藏 / 3 浏览） |
-| POST | `/opt/{id}/{type}` | 收藏 / 点赞状态提交 |
+| POST | `/h5/user/login` | 登录，返回 `token` |
+| POST | `/h5/user/register` | 注册 |
+| GET | `/h5/user/currentUser` | 当前用户信息（头像、昵称） |
+| GET | `/h5/user/logout` | 退出登录 |
+| GET | `/h5/interview/query` | 面经列表（`page` / `pageSize` / `type`：0 推荐 / 1 最新） |
+| GET | `/h5/interview/show` | 文章详情（`id`） |
+| POST | `/h5/interview/opt` | 操作开关（`optType`：1 点赞 / 2 收藏 / 3 浏览），**重复提交同一条会取消** |
+| GET | `/h5/interview/opt/list` | 操作记录列表（`optType` + 分页），收藏 / 喜欢 / 历史记录共用 |
+
+> 注意两点实测结论：`opt/list` 返回的行**不带** `collectFlag / likeFlag`；`likeCount / views` 是**字符串**，计数前要先 `Number()`。
 
 ## 六、移动端适配
 
@@ -93,7 +98,32 @@ npm run format     # Prettier
 
 - `vite.config.ts` 设 `base: './'`（相对路径），路由用 **Hash 模式**
 - 因此 `dist/` 可直接放到任意静态服务器 / 对象存储 / 代码托管平台的 Pages，**无需服务端重写规则**，子目录部署也不会白屏
-- 一键脚本见 `deploy.sh`（build → commit → push）
+- 本地一键脚本见 `deploy.sh`（build → commit → push）
+
+### 已配置的自动发布
+
+推送到 `main` / `master` 即触发 `.github/workflows/deploy.yml`：
+
+```
+checkout → setup-node 22 → npm ci → npm run type-check → npm run build
+         → configure-pages → upload dist → deploy to GitHub Pages
+```
+
+线上地址：**https://xvenai.github.io/interview-ai/#/home**
+（仓库 `Settings → Pages → Source` 需选 `GitHub Actions`，只需设置一次）
+
+### 一个 HTTPS 才暴露的坑：混合内容
+
+接口返回的头像 / 正文图片是 `http://teachoss.itheima.net/...`，该图床不支持 HTTPS，
+页面一旦上 HTTPS 就会被浏览器按 Mixed Content 拦截，表现为头像空白。
+`src/utils/url.ts` 处理：`secureImg()` 把 http 图片改走 `https://wsrv.nl/?url=` 代理，
+`secureHtml()` 改写富文本内嵌资源，`onImgError()` 兜底到本地 `public/avatar-default.png`。
+
+### 令牌权限备忘（推送用）
+
+GitHub fine-grained PAT 需要 **Contents: 读写** + **Workflows: 读写**
+（缺 Workflows 会被远端拒绝：`refusing to allow a Personal Access Token to create or update workflow ... without 'workflow' scope`）。
+AtomGit 侧建议把用户名和令牌直接写进推送 URL，避免凭据管理器弹交互框挂住进程。
 
 ## 八、说明
 
