@@ -9,6 +9,8 @@ import { VantResolver } from '@vant/auto-import-resolver'
 
 // https://vite.dev/config/
 export default defineConfig({
+  // 静态网站托管使用相对路径，可部署在任意子目录下
+  base: './',
   plugins: [
     vue(),
     vueDevTools(),
