@@ -55,7 +55,9 @@ const toggleCollect = async () => {
     <van-nav-bar left-text="返回" left-arrow @click-left="$router.back()" fixed title="面经详情" />
     <header class="header">
       <h1>{{ article?.stem }}</h1>
-      <p>{{ article?.createdAt }} | {{ article?.views }} 浏览量 | {{ article?.likeCount }} 点赞数</p>
+      <p>
+        {{ article?.createdAt }} | {{ article?.views }} 浏览量 | {{ article?.likeCount }} 点赞数
+      </p>
       <p>
         <img :src="article?.avatar" alt="" />
         <span>{{ article?.creator }}</span>
@@ -69,11 +71,7 @@ const toggleCollect = async () => {
         :class="{ active: article?.collectFlag === 1 }"
         name="star-o"
       />
-      <van-icon
-        @click="toggleLike"
-        :class="{ active: article?.likeFlag === 1 }"
-        name="like-o"
-      />
+      <van-icon @click="toggleLike" :class="{ active: article?.likeFlag === 1 }" name="like-o" />
     </div>
   </div>
 </template>
