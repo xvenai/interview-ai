@@ -1,12 +1,28 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { showLoadingToast, showSuccessToast } from 'vant'
+import { loginAPI } from '@/apis/user'
+import { setStorageToken } from '@/utils/storage'
 
 const username = ref('')
 const password = ref('')
 
-const onSubmit = () => {
-  // 打印 username 和 password 的值
-  console.log('提交登录表单', username.value, password.value)
+// 获取 vue 路由器实例，需要写到 setup 顶级，不能嵌套到其他函数中
+const router = useRouter()
+
+const onSubmit = async () => {
+  showLoadingToast({ message: '登录中...', forbidClick: true })
+  // 发送登录请求给后端服务器
+  const res = await loginAPI({
+    username: username.value, // 用户名
+    password: password.value, // 密码
+  })
+  // 保存登录权证
+  setStorageToken(res.data.token)
+  showSuccessToast('登录成功')
+  // 登录成功，跳转到首页
+  router.push('/home')
 }
 </script>
 
