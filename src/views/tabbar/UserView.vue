@@ -41,14 +41,17 @@ const onLogout = async () => {
   <div class="user-page">
     <div class="user">
       <img
-        :src="userProfile?.avatar || 'http://teachoss.itheima.net/heimaQuestionMiniapp/官方默认头像%402x.png'"
+        :src="
+          userProfile?.avatar ||
+          'http://teachoss.itheima.net/heimaQuestionMiniapp/官方默认头像%402x.png'
+        "
         alt=""
       />
       <h3>{{ userProfile?.name || userProfile?.username }}</h3>
     </div>
 
     <van-grid clickable :column-num="3" :border="false">
-      <van-grid-item icon="clock-o" text="历史记录" to="/" />
+      <van-grid-item icon="clock-o" text="历史记录" to="/history" />
       <van-grid-item icon="bookmark-o" text="我的收藏" to="/collect" />
       <van-grid-item icon="thumb-circle-o" text="我的点赞" to="/like" />
     </van-grid>

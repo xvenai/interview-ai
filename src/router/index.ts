@@ -3,6 +3,7 @@ import { getStorageToken } from '@/utils/storage'
 
 // 路由懒加载：页面组件按需打包，访问时才加载
 const ArticleView = () => import('@/views/ArticleView.vue')
+const HistoryView = () => import('@/views/HistoryView.vue')
 const LayoutView = () => import('@/views/LayoutView.vue')
 const LoginView = () => import('@/views/LoginView.vue')
 const RegisterView = () => import('@/views/RegisterView.vue')
@@ -20,6 +21,13 @@ const router = createRouter({
       component: ArticleView, // 文章详情页
       meta: {
         title: '文章详情',
+      },
+    },
+    {
+      path: '/history',
+      component: HistoryView, // 历史记录（个人中心进入，不带底部导航）
+      meta: {
+        title: '历史记录',
       },
     },
     {

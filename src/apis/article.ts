@@ -62,9 +62,7 @@ export const getArticlesAPI = (
 }
 
 // 获取单个面经详情
-export const getArticleDetailAPI = (
-  id: string,
-): Promise<ServiceResponse<ArticleRowItem>> => {
+export const getArticleDetailAPI = (id: string): Promise<ServiceResponse<ArticleRowItem>> => {
   return request.get('/h5/interview/show', { params: { id } })
 }
 
@@ -100,6 +98,19 @@ export const getArticlesLikeAPI = (
       page: params.page, // 当前页
       pageSize: params.pageSize || 5, // 可选
       optType: 1, // 表示喜欢
+    },
+  })
+}
+
+// 获取我的浏览历史（optType 3：接口实测与 1/2 同一地址，仅类型不同）
+export const getArticlesHistoryAPI = (
+  params: OptListParams,
+): Promise<ServiceResponse<OptListResponse>> => {
+  return request.get('/h5/interview/opt/list', {
+    params: {
+      page: params.page || 1, // 当前页
+      pageSize: params.pageSize || 5, // 每页条数
+      optType: 3, // 操作类型：3->浏览记录
     },
   })
 }
