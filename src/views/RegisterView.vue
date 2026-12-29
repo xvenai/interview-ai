@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { registerAPI } from '@/apis/user'
-import { showLoadingToast, showSuccessToast } from 'vant'
+import { closeToast, showLoadingToast, showSuccessToast } from 'vant'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 
@@ -14,15 +14,21 @@ const onSubmit = async () => {
     message: '注册中...',
     forbidClick: true, // 禁用点击
   })
-  const res = await registerAPI({
-    username: username.value,
-    password: password.value,
-  })
-  console.log('注册成功', res)
-  // 成功轻提示
-  showSuccessToast('注册成功')
-  // 注册完成后回到登录页，方便直接登录
-  router.push('/login')
+  try {
+    const res = await registerAPI({
+      username: username.value,
+      password: password.value,
+    })
+    console.log('注册成功', res)
+    closeToast()
+    // 成功轻提示
+    showSuccessToast('注册成功')
+    // 注册完成后回到登录页，方便直接登录
+    router.push('/login')
+  } catch {
+    // 注册失败（如用户名已存在）提示由响应拦截器给出，这里关掉 loading 遮罩
+    closeToast()
+  }
 }
 </script>
 

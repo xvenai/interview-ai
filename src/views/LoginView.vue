@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { showLoadingToast, showSuccessToast } from 'vant'
+import { closeToast, showLoadingToast, showSuccessToast } from 'vant'
 import { loginAPI } from '@/apis/user'
 import { setStorageToken } from '@/utils/storage'
 
@@ -13,16 +13,22 @@ const router = useRouter()
 
 const onSubmit = async () => {
   showLoadingToast({ message: '登录中...', forbidClick: true })
-  // 发送登录请求给后端服务器
-  const res = await loginAPI({
-    username: username.value, // 用户名
-    password: password.value, // 密码
-  })
-  // 保存登录权证
-  setStorageToken(res.data.token)
-  showSuccessToast('登录成功')
-  // 登录成功，跳转到首页
-  router.push('/home')
+  try {
+    // 发送登录请求给后端服务器
+    const res = await loginAPI({
+      username: username.value, // 用户名
+      password: password.value, // 密码
+    })
+    // 保存登录权证
+    setStorageToken(res.data.token)
+    closeToast()
+    showSuccessToast('登录成功')
+    // 登录成功，跳转到首页
+    router.push('/home')
+  } catch {
+    // 错误提示由响应拦截器统一弹出；这里必须关掉 loading，否则 forbidClick 遮罩会卡住整个页面
+    closeToast()
+  }
 }
 </script>
 

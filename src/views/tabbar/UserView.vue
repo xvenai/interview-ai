@@ -2,7 +2,7 @@
 import { getUserProfileAPI, logoutAPI, type UserProfile } from '@/apis/user'
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { showConfirmDialog } from 'vant'
+import { showConfirmDialog, showToast } from 'vant'
 import 'vant/es/dialog/style'
 import { removeStorageToken } from '@/utils/storage'
 
@@ -15,6 +15,10 @@ const getUserProfile = async () => {
 getUserProfile()
 
 const router = useRouter()
+
+// 课件未要求的占位入口，点击给出明确反馈，避免演示时看起来像坏了
+const onPlaceholder = () => showToast('功能开发中，敬请期待')
+
 const onLogout = async () => {
   try {
     // 二次确认弹窗
@@ -57,9 +61,9 @@ const onLogout = async () => {
     </van-grid>
 
     <van-cell-group class="mt20">
-      <van-cell title="推荐分享" is-link />
-      <van-cell title="意见反馈" is-link />
-      <van-cell title="关于我们" is-link />
+      <van-cell title="推荐分享" is-link @click="onPlaceholder" />
+      <van-cell title="意见反馈" is-link @click="onPlaceholder" />
+      <van-cell title="关于我们" is-link @click="onPlaceholder" />
       <van-cell @click="onLogout" title="退出登录" is-link />
     </van-cell-group>
   </div>

@@ -7,6 +7,7 @@ const list = ref<ArticleRowItem[]>([])
 const isLoading = ref(false)
 const isFinished = ref(false)
 const page = ref(1)
+const isEmpty = ref(false)
 
 const getLikeList = async () => {
   // 获取喜欢列表 API 请求
@@ -14,6 +15,7 @@ const getLikeList = async () => {
   if (page.value === 1) {
     // 第一页，替换数据
     list.value = res.data.rows
+    isEmpty.value = res.data.rows.length === 0
   } else {
     // 后续页，追加数据
     list.value.push(...res.data.rows)
@@ -32,7 +34,9 @@ const getLikeList = async () => {
 <template>
   <div class="like-view">
     <van-nav-bar fixed title="我的喜欢" />
+    <van-empty v-if="isEmpty" description="还没有喜欢的面经" />
     <van-list
+      v-else
       v-model:loading="isLoading"
       :finished="isFinished"
       finished-text="没有更多了"

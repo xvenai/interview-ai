@@ -19,33 +19,48 @@ const article = ref<ArticleRowItem>()
 
 // 获取文章详情
 const getArticleDetail = async () => {
-  const res = await getArticleDetailAPI(id as string)
-  // 保存文章数据
-  article.value = res.data
+  try {
+    const res = await getArticleDetailAPI(id as string)
+    // 保存文章数据
+    article.value = res.data
+  } catch {
+    // 加载失败的提示已由响应拦截器给出，这里兜底避免未捕获异常
+  }
 }
 getArticleDetail()
 
 const toggleLike = async () => {
   if (!article.value) return
-  article.value.likeFlag = article.value.likeFlag === 1 ? 0 : 1
-  await updateLikeAPI(article.value.id)
-  if (article.value.likeFlag) {
-    article.value.likeCount = Number(article.value.likeCount) + 1
-    showSuccessToast('点赞成功')
-  } else {
-    article.value.likeCount = Number(article.value.likeCount) - 1
-    showToast('取消点赞')
+  const prev = article.value.likeFlag
+  article.value.likeFlag = prev === 1 ? 0 : 1
+  try {
+    await updateLikeAPI(article.value.id)
+    if (article.value.likeFlag) {
+      article.value.likeCount = Number(article.value.likeCount) + 1
+      showSuccessToast('点赞成功')
+    } else {
+      article.value.likeCount = Number(article.value.likeCount) - 1
+      showToast('取消点赞')
+    }
+  } catch {
+    // 请求失败回滚本地状态，保证图标与实际数据一致
+    article.value.likeFlag = prev
   }
 }
 
 const toggleCollect = async () => {
   if (!article.value) return
-  article.value.collectFlag = article.value.collectFlag === 1 ? 0 : 1
-  await updateCollectAPI(article.value.id)
-  if (article.value.collectFlag === 1) {
-    showSuccessToast('收藏成功')
-  } else {
-    showToast('取消收藏')
+  const prev = article.value.collectFlag
+  article.value.collectFlag = prev === 1 ? 0 : 1
+  try {
+    await updateCollectAPI(article.value.id)
+    if (article.value.collectFlag === 1) {
+      showSuccessToast('收藏成功')
+    } else {
+      showToast('取消收藏')
+    }
+  } catch {
+    article.value.collectFlag = prev
   }
 }
 </script>

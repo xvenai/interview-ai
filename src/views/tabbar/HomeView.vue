@@ -57,7 +57,12 @@ const switchTab = (tab: 'recommend' | 'latest') => {
     </nav>
     <!-- 文章列表 -->
     <div class="article-list">
-      <van-list v-model:loading="isLoading" :finished="isFinished" @load="getArticles">
+      <van-list
+        v-model:loading="isLoading"
+        :finished="isFinished"
+        finished-text="没有更多了"
+        @load="getArticles"
+      >
         <ArticleItem v-for="item in list" :key="item.id" :article="item" />
       </van-list>
     </div>
