@@ -2,7 +2,9 @@
 import { registerAPI } from '@/apis/user'
 import { showLoadingToast, showSuccessToast } from 'vant'
 import { ref } from 'vue'
+import { useRouter } from 'vue-router'
 
+const router = useRouter()
 const username = ref('')
 const password = ref('')
 
@@ -18,7 +20,9 @@ const onSubmit = async () => {
   })
   console.log('注册成功', res)
   // 成功轻提示
-  showSuccessToast('注册成功' + res)
+  showSuccessToast('注册成功')
+  // 注册完成后回到登录页，方便直接登录
+  router.push('/login')
 }
 </script>
 
