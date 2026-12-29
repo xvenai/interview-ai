@@ -46,3 +46,20 @@ export const getArticlesAPI = (
     },
   })
 }
+
+// 获取单个面经详情
+export const getArticleDetailAPI = (
+  id: string,
+): Promise<ServiceResponse<ArticleRowItem>> => {
+  return request.get('/h5/interview/show', { params: { id } })
+}
+
+// 点赞（optType 1）
+export const updateLikeAPI = (id: string) => {
+  return request.post('/h5/interview/opt', { id, optType: 1 })
+}
+
+// 收藏（optType 2）
+export const updateCollectAPI = (id: string) => {
+  return request.post('/h5/interview/opt', { id, optType: 2 })
+}
