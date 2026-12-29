@@ -15,6 +15,14 @@ const UserView = () => import('@/views/tabbar/UserView.vue')
 const router = createRouter({
   // 静态网站托管使用 Hash 路由模式
   history: createWebHashHistory(import.meta.env.BASE_URL),
+  // 滚动行为：进入新页面回到顶部，返回时恢复原位置
+  // 修复：首页 van-list 无限滚动后点进详情，沿用列表滚动高度导致详情顶部被顶出视口
+  scrollBehavior(to, from, savedPosition) {
+    // 浏览器前进/后退带回原位置（如从详情返回列表，仍停在原来那条帖子）
+    if (savedPosition) return savedPosition
+    // 其余情况一律从顶部开始
+    return { top: 0 }
+  },
   routes: [
     {
       path: '/article/:id',
