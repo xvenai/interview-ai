@@ -35,6 +35,7 @@
     "jiti": "^2.7.0",
     "npm-run-all2": "^9.1.0",
     "oxlint": "~1.97.0",
+    "playwright-core": "^1.66.1",
     "postcss-px-to-viewport": "^1.1.1",
     "prettier": "3.10.2",
     "sass-embedded": "^1.109.0",

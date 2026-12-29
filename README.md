@@ -2,15 +2,37 @@
 
 《Web 前端开发框架》第四章课程项目 —— 基于 **Vue 3 + TypeScript** 的移动端「面经」刷题 H5 应用。
 
-| 项目信息 | 内容 |
-| --- | --- |
-| 姓名 | 孙梓锋 |
-| 班级 | 计算机 2 班 |
-| 学号 | 25137010231 |
-| 类型 | 移动端 H5（VW 适配，设计稿宽度 375px） |
-| 后端 | 课程演示接口 `https://interview-api-t.itheima.net/` |
+| 项目信息     | 内容                                                                               |
+| ------------ | ---------------------------------------------------------------------------------- |
+| 姓名         | 孙梓锋                                                                             |
+| 班级         | 计算机 2 班                                                                        |
+| 学号         | 25137010231                                                                        |
+| 类型         | 移动端 H5（VW 适配，设计稿宽度 375px）                                             |
+| 后端         | 课程演示接口 `https://interview-api-t.itheima.net/`                                |
 | **在线地址** | **https://xvenai.github.io/interview-ai/#/home** （手机 / 电脑浏览器直接打开即可） |
-| 代码仓库 | GitHub `xvenai/interview-ai`（main）· AtomGit `xvenai/interview-ai`（master） |
+| 代码仓库     | GitHub `xvenai/interview-ai`（main）· AtomGit `xvenai/interview-ai`（master）      |
+
+---
+
+## 页面截图
+
+<table>
+  <tr>
+    <td width="25%"><img src="docs/screenshots/03-home.png" alt="首页 · 推荐列表无限滚动" /></td>
+    <td width="25%"><img src="docs/screenshots/04-article.png" alt="文章详情 · 点赞收藏" /></td>
+    <td width="25%"><img src="docs/screenshots/06-like.png" alt="我的喜欢列表" /></td>
+    <td width="25%"><img src="docs/screenshots/08-user.png" alt="个人中心 · 历史记录入口" /></td>
+  </tr>
+  <tr>
+    <td align="center">首页（推荐 / 最新）</td>
+    <td align="center">面经详情</td>
+    <td align="center">我的喜欢</td>
+    <td align="center">个人中心</td>
+  </tr>
+</table>
+
+> 截图均为 **375×800 移动视口、2 倍图**（750×1600），直接取自线上地址。
+> 登录 / 注册 / 收藏 / 历史记录四张见 `docs/screenshots/`；重新生成：`npm i` 后执行 `node scripts/shoot.cjs`。
 
 ---
 
@@ -26,17 +48,17 @@
 
 ## 二、技术栈
 
-| 依赖 | 版本 | 用途 |
-| --- | --- | --- |
-| Vue | ^3.5.x | 组合式 API + `<script setup>` |
-| TypeScript | ~5.9 | 全量类型，接口返回均有 `interface` 定义 |
-| Vite | ^7.x | 构建、dev server、`vue-devtools` |
-| Vue Router | ^4.5 | **Hash 模式** + 全部路由懒加载 |
-| Pinia | ^3.x | 状态管理 |
-| Vant | ^4.9 | 移动端组件库，**按需引入**（`unplugin-vue-components` + VantResolver） |
-| Axios | ^1.13 | 请求封装与拦截器 |
-| postcss-px-to-viewport | ^1.1 | **px → vw 适配**（`viewportWidth: 375`） |
-| ESLint 9 + Prettier 3 + oxlint | — | 代码规范与质量门 |
+| 依赖                           | 版本   | 用途                                                                   |
+| ------------------------------ | ------ | ---------------------------------------------------------------------- |
+| Vue                            | ^3.5.x | 组合式 API + `<script setup>`                                          |
+| TypeScript                     | ~5.9   | 全量类型，接口返回均有 `interface` 定义                                |
+| Vite                           | ^7.x   | 构建、dev server、`vue-devtools`                                       |
+| Vue Router                     | ^4.5   | **Hash 模式** + 全部路由懒加载                                         |
+| Pinia                          | ^3.x   | 状态管理                                                               |
+| Vant                           | ^4.9   | 移动端组件库，**按需引入**（`unplugin-vue-components` + VantResolver） |
+| Axios                          | ^1.13  | 请求封装与拦截器                                                       |
+| postcss-px-to-viewport         | ^1.1   | **px → vw 适配**（`viewportWidth: 375`）                               |
+| ESLint 9 + Prettier 3 + oxlint | —      | 代码规范与质量门                                                       |
 
 ## 三、目录结构
 
@@ -74,16 +96,16 @@ npm run format     # Prettier
 
 基地址 `https://interview-api-t.itheima.net/`
 
-| 方法 | 路径 | 说明 |
-| --- | --- | --- |
-| POST | `/h5/user/login` | 登录，返回 `token` |
-| POST | `/h5/user/register` | 注册 |
-| GET | `/h5/user/currentUser` | 当前用户信息（头像、昵称） |
-| GET | `/h5/user/logout` | 退出登录 |
-| GET | `/h5/interview/query` | 面经列表（`page` / `pageSize` / `type`：0 推荐 / 1 最新） |
-| GET | `/h5/interview/show` | 文章详情（`id`） |
-| POST | `/h5/interview/opt` | 操作开关（`optType`：1 点赞 / 2 收藏 / 3 浏览），**重复提交同一条会取消** |
-| GET | `/h5/interview/opt/list` | 操作记录列表（`optType` + 分页），收藏 / 喜欢 / 历史记录共用 |
+| 方法 | 路径                     | 说明                                                                      |
+| ---- | ------------------------ | ------------------------------------------------------------------------- |
+| POST | `/h5/user/login`         | 登录，返回 `token`                                                        |
+| POST | `/h5/user/register`      | 注册                                                                      |
+| GET  | `/h5/user/currentUser`   | 当前用户信息（头像、昵称）                                                |
+| GET  | `/h5/user/logout`        | 退出登录                                                                  |
+| GET  | `/h5/interview/query`    | 面经列表（`page` / `pageSize` / `type`：0 推荐 / 1 最新）                 |
+| GET  | `/h5/interview/show`     | 文章详情（`id`）                                                          |
+| POST | `/h5/interview/opt`      | 操作开关（`optType`：1 点赞 / 2 收藏 / 3 浏览），**重复提交同一条会取消** |
+| GET  | `/h5/interview/opt/list` | 操作记录列表（`optType` + 分页），收藏 / 喜欢 / 历史记录共用              |
 
 > 注意两点实测结论：`opt/list` 返回的行**不带** `collectFlag / likeFlag`；`likeCount / views` 是**字符串**，计数前要先 `Number()`。
 
