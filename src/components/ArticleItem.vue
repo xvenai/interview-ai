@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
 import type { ArticleRowItem } from '@/apis/article'
+import { onImgError, secureImg } from '@/utils/url'
 
 const props = defineProps<{ article: ArticleRowItem }>()
 const router = useRouter()
@@ -15,7 +16,7 @@ const goDetail = () => {
   <van-cell class="article-item" @click="goDetail">
     <template #title>
       <div class="head">
-        <img :src="article.avatar" alt="" />
+        <img :src="secureImg(article.avatar)" alt="" @error="onImgError" />
         <div class="con">
           <p class="title van-ellipsis">{{ article.stem }}</p>
           <p class="other">{{ article.creator }} | {{ article.createdAt }}</p>

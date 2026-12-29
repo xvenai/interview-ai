@@ -5,6 +5,7 @@ import { useRouter } from 'vue-router'
 import { showConfirmDialog, showToast } from 'vant'
 import 'vant/es/dialog/style'
 import { removeStorageToken } from '@/utils/storage'
+import { onImgError, secureImg } from '@/utils/url'
 
 const userProfile = ref<UserProfile>()
 
@@ -44,13 +45,7 @@ const onLogout = async () => {
 <template>
   <div class="user-page">
     <div class="user">
-      <img
-        :src="
-          userProfile?.avatar ||
-          'http://teachoss.itheima.net/heimaQuestionMiniapp/官方默认头像%402x.png'
-        "
-        alt=""
-      />
+      <img :src="secureImg(userProfile?.avatar)" alt="" @error="onImgError" />
       <h3>{{ userProfile?.name || userProfile?.username }}</h3>
     </div>
 

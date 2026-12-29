@@ -10,6 +10,7 @@ import {
 import { showSuccessToast, showToast } from 'vant'
 import { ref } from 'vue'
 import { useRoute } from 'vue-router'
+import { onImgError, secureHtml, secureImg } from '@/utils/url'
 
 // 获取页面路由
 const route = useRoute()
@@ -90,12 +91,12 @@ const toggleCollect = async () => {
         {{ article?.createdAt }} | {{ article?.views }} 浏览量 | {{ article?.likeCount }} 点赞数
       </p>
       <p>
-        <img :src="article?.avatar" alt="" />
+        <img :src="secureImg(article?.avatar)" alt="" @error="onImgError" />
         <span>{{ article?.creator }}</span>
       </p>
     </header>
-    <!-- 通过 v-html 渲染富文本内容 -->
-    <main class="body" v-html="article?.content"></main>
+    <!-- 通过 v-html 渲染富文本内容，内嵌的 http 资源需改写为 https -->
+    <main class="body" v-html="secureHtml(article?.content)"></main>
     <div class="opt">
       <van-icon
         @click="toggleCollect"
